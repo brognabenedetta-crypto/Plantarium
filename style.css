@@ -1,0 +1,128 @@
+@font-face {
+    font-family: "Arsenica Trial";
+    src: url("fonts/ArsenicaTrial-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Mono", monospace;
+    font-weight: 300;
+    color: #263b2b;
+    background-color: #f3f5ef;
+}
+
+/* Barra superiore sottile */
+.topbar {
+    min-height: 64px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f3f5ef;
+    border-bottom: 1px solid #c8cec5;
+}
+
+.site-name {
+    color: #294b36;
+    font-family: "Arsenica Trial", serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #294b36;
+    font-family: "DM Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Immagine a sinistra, testo a destra */
+.intro {
+    min-height: 500px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.intro-image {
+    min-height: 500px;
+}
+
+.intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+}
+
+.intro-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+}
+
+.intro-text h2 {
+    margin-top: 0;
+    font-family: "DM Mono", monospace;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.intro-text p {
+    line-height: 1.8;
+}
+
+footer {
+    padding: 15px;
+    color: white;
+    background-color: #294b36;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 12px 5%;
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-image,
+    .intro-image img {
+        min-height: 300px;
+    }
+
+    .intro-text {
+        padding: 35px 8%;
+    }
+}
