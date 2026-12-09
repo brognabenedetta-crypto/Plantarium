@@ -58,8 +58,8 @@ foglio Google.
 erDiagram
     PIANTA {
         string id PK
-        string nome\_comune
-        string nome\_scientifico
+        string nome_comune
+        string nome_scientifico
         string famiglia
         string origine
         string categoria
@@ -68,6 +68,6 @@ erDiagram
         string luce
         string acqua
         string umidita
-        string immagine\_url
-        string fonte\_dati
+        string immagine_url
+        string fonte_dati
     }

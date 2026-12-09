@@ -27,3 +27,5 @@ Impostato l’archivio con dati letti da un Google Sheets pubblicato come CSV tr
 Previsti ricerca per nome, filtro per categoria, ordinamento alfabetico e schede di dettaglio.
 Risolto il problema del percorso della foto nel CSV.
 Integrata l’API GBIF nel dettaglio delle piante, con informazioni scientifiche, link alla scheda GBIF e messaggi per errori o specie non trovate.
+Creato il file schema.md
+Verificata la visualizzazione mermaid
