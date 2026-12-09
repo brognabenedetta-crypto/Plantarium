@@ -19,8 +19,10 @@ body {
 }
 
 
-/* Barra superiore sottile */
 .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     min-height: 64px;
     padding: 0 5%;
     display: flex;
@@ -41,6 +43,7 @@ body {
 nav {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 30px;
 }
 
@@ -58,20 +61,19 @@ nav a:hover {
 
 /* Immagine a sinistra, testo a destra */
 .intro {
-    min-height: 500px;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    min-height: 500px;
 }
 
 .intro-image {
-    min-height: 500px;
+    height: 500px;
 }
 
 .intro-image img {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 500px;
     object-fit: cover;
 }
 
@@ -85,11 +87,11 @@ nav a:hover {
 .intro-text h2 {
     margin-top: 0;
     font-family: "DM Mono", monospace;
-    font-size: 1.5rem; /* prima: 1.8rem */
+    font-size: 1.5rem;
     font-weight: 500;
+    color: #B42F4E;
 }
 
-.intro-text h2,
 .intro-text h3 {
     color: #B42F4E;
 }
@@ -107,26 +109,37 @@ footer {
     font-size: 0.8rem;
 }
 
+/* Schermi di dimensione intermedia */
+@media (max-width: 900px) {
+    .intro-image {
+        height: 420px;
+    }
+
+    .intro-text {
+        padding: 7%;
+    }
+}
+
+/* Schermi piccoli */
 @media (max-width: 650px) {
     .topbar {
         padding: 12px 5%;
-        align-items: flex-start;
+        align-items: flex-end;
         gap: 12px;
-        flex-direction: column;
     }
 
     nav {
-        flex-wrap: wrap;
-        gap: 12px 20px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
     }
 
     .intro {
         grid-template-columns: 1fr;
     }
 
-    .intro-image,
-    .intro-image img {
-        min-height: 300px;
+    .intro-image {
+        height: 300px;
     }
 
     .intro-text {
