@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant archive | Plantarium</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="plant-archive.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="site-name" href="index.html">Plantarium</a>
+
+        <nav aria-label="Navigazione principale">
+            <a href="index.html">Home</a>
+            <a href="plant-archive.html" aria-current="page">Plant archive</a>
+            <a href="plant-care.html">Plant care</a>
+        </nav>
+    </header>
+
+    <main class="archive-page">
+        <section class="archive-heading">
+            <p class="eyebrow">L’archivio botanico</p>
+            <h1>Plant archive</h1>
+        </section>
+
+        <section class="archive-controls" aria-label="Cerca e filtra le piante">
+            <label class="search-label" for="plant-search">Cerca per nome</label>
+            <input
+                id="plant-search"
+                type="search"
+                placeholder="Es. lavanda, salvia..."
+                autocomplete="off"
+            >
+
+            <label class="filter-label" for="category-filter">Tipologia</label>
+            <select id="category-filter">
+                <option value="all">Tutte le tipologie</option>
+            </select>
+
+            <label class="sort-label" for="sort-order">Ordina</label>
+            <select id="sort-order">
+                <option value="asc">Nome: A–Z</option>
+                <option value="desc">Nome: Z–A</option>
+            </select>
+        </section>
+
+        <p id="archive-status" role="status" aria-live="polite">
+    Caricamento piante…
+        </p>
+        <section id="plant-grid" class="plant-grid" aria-label="Schede botaniche"></section>
+
+    </main>
+
+    <dialog id="plant-dialog" class="plant-dialog" aria-labelledby="dialog-title">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Chiudi scheda">
+        Chiudi
+    </button>
+    <div id="dialog-content"></div>
+    </dialog>
+
+
+    <footer>
+        <p>Plantarium - 2026</p>
+    </footer>
+</body>
+</html>

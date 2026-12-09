@@ -10,3 +10,20 @@ Creato una sezione introduttiva con un’immagine a sinistra e il testo sullo sc
 Indicato di inserire l’immagine in images/plantarium-hero.jpg e il font Arsenica Trial in fonts/ArsenicaTrial-Regular.woff2, oppure di modificare i relativi percorsi nel CSS e nell’HTML.
 Ridotto la dimensione del titolo e dei paragrafi introduttivi. Definito poi le modifiche CSS proposte per la palette: titoli #B42F4E, sfondo #F5F7CF e testo normale #8E9A2E.
 
+09/12/2026
+La barra superiore è sticky e resta visibile durante lo scorrimento.
+Il nome Plantarium è allineato al bordo sinistro dell’immagine.
+Sui grandi schermi, il contenuto è centrato, largo al massimo 1100 px e lascia spazio ai lati.
+Nelle dimensioni intermedie, l’immagine resta a sinistra e il testo a destra.
+Sotto i 650 px, il testo va sotto l’immagine.
+L’immagine mantiene un frame quadrato e si adatta allo spazio disponibile.
+Il testo mantiene le stesse dimensioni in tutte le larghezze dello schermo.
+impostato la sezione “Plant archive” del sito Plantarium:
+Avviato la pagina archivio con ricerca, filtro per categoria, ordinamento alfabetico, messaggio di stato, griglia di schede e finestra di dettaglio.
+Implementato il caricamento del CSV e la gestione della griglia con filtri e ordinamento.
+Creato e pubblicato il foglio Google Sheets con i dati delle piante, usando i campi concordati e immagini referenziate tramite percorsi relativi in assets/.
+Definito il progetto Plantarium: sito botanico con tre pagine (index, archivio e plant care), realizzato con HTML, CSS e JavaScript.
+Impostato l’archivio con dati letti da un Google Sheets pubblicato come CSV tramite Papa Parse.
+Previsti ricerca per nome, filtro per categoria, ordinamento alfabetico e schede di dettaglio.
+Risolto il problema del percorso della foto nel CSV.
+Integrata l’API GBIF nel dettaglio delle piante, con informazioni scientifiche, link alla scheda GBIF e messaggi per errori o specie non trovate.
