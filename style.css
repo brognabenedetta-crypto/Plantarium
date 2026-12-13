@@ -510,3 +510,37 @@ footer {
         transition: none;
     }
 }
+
+/* Griglia e controlli responsive */
+@media (max-width: 600px) {
+    .plant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-controls label,
+    #plant-search,
+    #category-filter,
+    #sort-order {
+        grid-column: 1;
+    }
+
+    .archive-controls label {
+        grid-row: auto;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+    .plant-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 851px) {
+    .plant-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
