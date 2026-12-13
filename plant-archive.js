@@ -210,11 +210,23 @@ async function loadGbifInfo(plant, container) {
         message.remove();
 
         const details = document.createElement("dl");
-        addDetail(details, "Nome scientifico in GBIF", data.scientificName);
-        addDetail(details, "Famiglia", data.family);
-        addDetail(details, "Genere", data.genus);
-        addDetail(details, "Rango", data.rank);
-        section.append(details);
+
+if (data.genus && data.genus !== plant.scientificName) {
+    addDetail(details, "Genere", data.genus);
+}
+
+if (data.rank) {
+    addDetail(details, "Rango", data.rank);
+}
+
+if (details.children.length > 0) {
+    section.append(details);
+} else {
+    message.textContent =
+        "GBIF non ha trovato informazioni aggiuntive da mostrare.";
+    return;
+}
+
 
         const source = document.createElement("p");
         source.className = "plant-source";
