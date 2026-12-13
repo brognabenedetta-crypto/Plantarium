@@ -29,3 +29,11 @@ Risolto il problema del percorso della foto nel CSV.
 Integrata l’API GBIF nel dettaglio delle piante, con informazioni scientifiche, link alla scheda GBIF e messaggi per errori o specie non trovate.
 Creato il file schema.md
 Verificata la visualizzazione mermaid
+
+13/12
+Abbiamo modificato lo stile della scheda che appare cliccando su una pianta: immagine a sinistra e dettagli a destra, con impaginazione adattabile ai dispositivi piccoli.
+Hai scelto una semplice × al posto del pulsante “Chiudi”, mantenendo l’etichetta accessibile aria-label="Chiudi scheda".
+Abbiamo impostato la griglia per mostrare una scheda per riga sui viewport piccoli, tre schede tra 601 e 850 px e cinque schede sopra gli 850 px.
+Sui viewport piccoli i controlli di ricerca, categoria e ordinamento sono impilati; su quelli più larghi restano affiancati.
+Per le schede avevi richiesto sfondo #FFEEEE, nome pianta #B42F4E e linea #8E9A2E; poi hai chiesto di ripristinare lo stile precedente. L’ultimo blocco senza bordi e senza linea va quindi rimosso se è ancora presente nel CSS.
+Creato la tabella su Supabase e integrate in plant-archive.html

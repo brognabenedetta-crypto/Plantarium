@@ -1,5 +1,10 @@
-const CSV_URL =
-    "https://docs.google.com/spreadsheets/d/e/2PACX-1vSzljrfhSP3avtWDiC4bbEKS0b9vbIIZ3sKpBCFuDBYKG2LlL6gfvmczPMazVQoOUao5JeE3iFFgPcW/pub?gid=0&single=true&output=csv";
+const SUPABASE_URL = "https://lrihuzrbnwohtexhbtyl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_P4QxwPM9LiRELT5_nXgL_A_JcMirbe_";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 const searchInput = document.querySelector("#plant-search");
 const categoryFilter = document.querySelector("#category-filter");
@@ -21,57 +26,51 @@ function showStatus(message) {
     status.hidden = false;
 }
 
-function loadPlants() {
-    if (!window.Papa) {
-        showStatus("Impossibile caricare la libreria necessaria all’archivio.");
-        return;
-    }
-
+async function loadPlants() {
     showStatus("Caricamento piante…");
 
-    Papa.parse(CSV_URL, {
-        download: true,
-        header: true,
-        skipEmptyLines: "greedy",
-        transformHeader: header => header.trim(),
+    try {
+        const { data, error } = await supabaseClient
+            .from("piante")
+            .select("*");
 
-        complete(results) {
-            const rows = results.data ?? [];
-
-            plants = rows
-                .map(row => ({
-                    id: clean(row.id),
-                    commonName: clean(row.nome_comune),
-                    scientificName: clean(row.nome_scientifico),
-                    family: clean(row.famiglia),
-                    origin: clean(row.origine),
-                    category: clean(row.categoria),
-                    description: clean(row.descrizione),
-                    difficulty: clean(row.difficolta),
-                    light: clean(row.luce),
-                    water: clean(row.acqua),
-                    humidity: clean(row.umidita),
-                    image: clean(row.immagine_url),
-                    source: clean(row.fonte_dati)
-                }))
-                .filter(plant => plant.commonName || plant.scientificName);
-
-            if (plants.length === 0) {
-                grid.replaceChildren();
-                showStatus("L’archivio è stato caricato, ma non contiene piante.");
-                return;
-            }
-
-            populateCategories();
-            renderPlants();
-        },
-
-        error() {
-            grid.replaceChildren();
-            showStatus("Non è stato possibile caricare l’archivio. Riprova più tardi.");
+        if (error) {
+            throw error;
         }
-    });
+
+        plants = (data ?? [])
+            .map(row => ({
+                id: clean(row.id),
+                commonName: clean(row.nome_comune),
+                scientificName: clean(row.nome_scientifico),
+                family: clean(row.famiglia),
+                origin: clean(row.origine),
+                category: clean(row.categoria),
+                description: clean(row.descrizione),
+                difficulty: clean(row.difficolta),
+                light: clean(row.luce),
+                water: clean(row.acqua),
+                humidity: clean(row.umidita),
+                image: clean(row.immagine_url),
+                source: clean(row.fonte_dati)
+            }))
+            .filter(plant => plant.commonName || plant.scientificName);
+
+        if (plants.length === 0) {
+            grid.replaceChildren();
+            showStatus("L’archivio è stato caricato, ma non contiene piante.");
+            return;
+        }
+
+        populateCategories();
+        renderPlants();
+    } catch (error) {
+        grid.replaceChildren();
+        showStatus("Non è stato possibile caricare l’archivio. Riprova più tardi.");
+        console.error("Errore nel caricamento delle piante da Supabase:", error);
+    }
 }
+
 
 function populateCategories() {
     const categories = [...new Set(
@@ -207,7 +206,7 @@ async function loadGbifInfo(plant, container) {
             return;
         }
 
-        message.remove();
+        
 
         const details = document.createElement("dl");
 
@@ -220,12 +219,14 @@ if (data.rank) {
 }
 
 if (details.children.length > 0) {
+    message.remove();
     section.append(details);
 } else {
     message.textContent =
         "GBIF non ha trovato informazioni aggiuntive da mostrare.";
     return;
 }
+
 
 
         const source = document.createElement("p");
