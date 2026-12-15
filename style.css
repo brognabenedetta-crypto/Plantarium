@@ -1,10 +1,4 @@
-@font-face {
-    font-family: "Arsenica Trial";
-    src: url("fonts/ArsenicaTrial-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+
 
 * {
     box-sizing: border-box;
@@ -12,8 +6,8 @@
 
 body {
     margin: 0;
-    font-family: "DM Mono", monospace;
-    font-weight: 300;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 400;
     color: #8E9A2E;
     background-color: #F5F7CF;
 }
@@ -35,11 +29,12 @@ body {
 
 .site-name {
     color: #8E9A2E;
-    font-family: "Arsenica Trial", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.8rem;
     font-weight: 400;
     text-decoration: none;
 }
+
 
 nav {
     display: flex;
@@ -48,9 +43,16 @@ nav {
     gap: 30px;
 }
 
+nav a:focus-visible,
+.site-name:focus-visible {
+    outline: 2px solid #B42F4E;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
 nav a {
     color: #8E9A2E;
-    font-family: "DM Mono", monospace;
+    font-family: "Inter", Arial, sans-serif;
     font-size: 0.85rem;
     font-weight: 500;
     text-decoration: none;
@@ -81,9 +83,6 @@ nav a:hover {
     object-fit: contain;
 }
 
-
-
-
 .intro-text {
     display: flex;
     flex-direction: column;
@@ -91,17 +90,24 @@ nav a:hover {
     padding: 8%;
 }
 
-.intro-text h2 {
-    margin-top: 0;
-    font-family: "DM Mono", monospace;
-    font-size: 1.5rem;
-    font-weight: 500;
+
+.intro-text h1,
+.archive-heading h1 {
     color: #B42F4E;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
 }
 
-.intro-text h3 {
-    color: #B42F4E;
+.intro-text h1 {
+    font-size: 2.4rem;
 }
+
+.intro-text h2 {
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 700;
+}
+
+
 
 .intro-text p {
     font-size: 0.9rem;
@@ -195,7 +201,7 @@ footer {
 .archive-heading h1 {
     margin: 0;
     color: #B42F4E;
-    font-family: "Arsenica Trial", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(2.4rem, 6vw, 4rem);
     font-weight: 400;
 }
@@ -290,8 +296,8 @@ footer {
 .plant-card .common-name {
     display: block;
     margin-top: 10px;
-    color: #59602f;
-    font-family: "Arsenica Trial", serif;
+    color: #B42F4E;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.15rem;
     font-weight: 400;
 }
@@ -358,7 +364,7 @@ footer {
     border-radius: 50%;
     background: transparent;
     color: #59602f;
-    font-family: Arial, sans-serif;
+    font-family: "Inter", Arial, sans-serif;
     font-size: 2rem;
     font-weight: 300;
     line-height: 1;
@@ -398,15 +404,15 @@ footer {
 .dialog-plant h2 {
     margin: 0 0 6px;
     color: #B42F4E;
-    font-family: "Arsenica Trial", serif;
+    font-family: "Inter", Arial, sans-serif;
     font-size: clamp(2rem, 5vw, 2.8rem);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.1;
 }
 
 .dialog-plant .scientific-name {
     margin: 0 0 26px;
-    color: #777b63;
+    color: #8E9A2E;
     font-size: 0.8rem;
     font-style: italic;
 }
@@ -422,7 +428,7 @@ footer {
 
 .dialog-plant dt {
     margin: 0;
-    color: #8E9A2E;
+    color: #B42F4E;
     font-weight: 500;
 }
 
@@ -456,7 +462,7 @@ footer {
 .gbif-info h3 {
     margin: 0 0 10px;
     color: #B42F4E;
-    font-family: "Arsenica Trial", serif;
+    font-family: "Inter", Arial, sans-serif;
     font-size: 1.25rem;
     font-weight: 400;
 }
@@ -506,10 +512,16 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .plant-card,
     .dialog-close {
         transition: none;
     }
+
+    .plant-card:hover {
+        transform: none;
+    }
 }
+
 
 /* Griglia e controlli responsive */
 @media (max-width: 600px) {

@@ -37,3 +37,7 @@ Abbiamo impostato la griglia per mostrare una scheda per riga sui viewport picco
 Sui viewport piccoli i controlli di ricerca, categoria e ordinamento sono impilati; su quelli più larghi restano affiancati.
 Per le schede avevi richiesto sfondo #FFEEEE, nome pianta #B42F4E e linea #8E9A2E; poi hai chiesto di ripristinare lo stile precedente. L’ultimo blocco senza bordi e senza linea va quindi rimosso se è ancora presente nel CSS.
 Creato la tabella su Supabase e integrate in plant-archive.html
+
+15/12/2026
+ CSS stato aggiornato per usare Inter nel body e nella navigazione, Playfair Display per i titoli principali e Inter per i titoli secondari. È stato indicato di rimuovere la regola @font-face di Arsenica e di caricare i font Google Fonts nell’<head> di ogni pagina. Sono state inoltre individuate regole duplicate o in conflitto per .dialog-plant h2 e .gbif-info h3, la mancanza del blocco .intro-text e una regola incompleta per le animazioni ridotte.
+ Scritto il README con tutte le informazioni relative al sito, link, licenze e permessi.
