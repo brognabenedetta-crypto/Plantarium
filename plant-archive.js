@@ -49,7 +49,6 @@ function toggleFavorite(plant) {
     renderPlants();
 }
 
-
 function clean(value) {
     return String(value ?? "").trim();
 }
@@ -104,7 +103,6 @@ async function loadPlants() {
     }
 }
 
-
 function populateCategories() {
     const categories = [...new Set(
         plants.map(plant => plant.category).filter(Boolean)
@@ -148,76 +146,75 @@ function renderPlants() {
 
     status.hidden = true;
 
-   for (const plant of visiblePlants) {
-    const card = document.createElement("article");
-    card.className = "plant-card";
+    for (const plant of visiblePlants) {
+        const card = document.createElement("article");
+        card.className = "plant-card";
 
-    // Pulsante del cuore
-    const favoriteButton = document.createElement("button");
-    favoriteButton.type = "button";
-    favoriteButton.className = "favorite-button";
+        // Pulsante del cuore
+        const favoriteButton = document.createElement("button");
+        favoriteButton.type = "button";
+        favoriteButton.className = "favorite-button";
 
-    const favorites = getFavorites();
-    const isFavorite = favorites.some(
-        favorite => String(favorite.id) === String(plant.id)
-    );
+        const favorites = getFavorites();
+        const isFavorite = favorites.some(
+            favorite => String(favorite.id) === String(plant.id)
+        );
 
-    favoriteButton.textContent = isFavorite ? "♥" : "♡";
-    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
-    favoriteButton.setAttribute(
-        "aria-label",
-        isFavorite
-            ? `Rimuovi ${plant.commonName || plant.scientificName} dai preferiti`
-            : `Aggiungi ${plant.commonName || plant.scientificName} ai preferiti`
-    );
+        favoriteButton.textContent = isFavorite ? "♥" : "♡";
+        favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+        favoriteButton.setAttribute(
+            "aria-label",
+            isFavorite
+                ? `Rimuovi ${plant.commonName || plant.scientificName} dai preferiti`
+                : `Aggiungi ${plant.commonName || plant.scientificName} ai preferiti`
+        );
 
-    favoriteButton.addEventListener("click", () => {
-        toggleFavorite(plant);
-    });
+        favoriteButton.addEventListener("click", () => {
+            toggleFavorite(plant);
+        });
 
-    // Pulsante che apre i dettagli della pianta
-    const detailsButton = document.createElement("button");
-    detailsButton.type = "button";
-    detailsButton.className = "plant-card-details";
-    detailsButton.setAttribute(
-        "aria-label",
-        `Apri la scheda di ${plant.commonName || plant.scientificName}`
-    );
+        // Pulsante che apre i dettagli della pianta
+        const detailsButton = document.createElement("button");
+        detailsButton.type = "button";
+        detailsButton.className = "plant-card-details";
+        detailsButton.setAttribute(
+            "aria-label",
+            `Apri la scheda di ${plant.commonName || plant.scientificName}`
+        );
 
-    if (plant.image) {
-        const image = document.createElement("img");
-        image.src = plant.image;
-        image.alt = `Immagine di ${plant.commonName || plant.scientificName}`;
-        image.loading = "lazy";
-        detailsButton.append(image);
+        if (plant.image) {
+            const image = document.createElement("img");
+            image.src = plant.image;
+            image.alt = `Immagine di ${plant.commonName || plant.scientificName}`;
+            image.loading = "lazy";
+            detailsButton.append(image);
+        }
+
+        const name = document.createElement("span");
+        name.className = "common-name";
+        name.textContent = plant.commonName || plant.scientificName;
+        detailsButton.append(name);
+
+        if (plant.scientificName) {
+            const scientificName = document.createElement("span");
+            scientificName.className = "scientific-name";
+            scientificName.textContent = plant.scientificName;
+            detailsButton.append(scientificName);
+        }
+
+        if (plant.category) {
+            const category = document.createElement("span");
+            category.className = "card-category";
+            category.textContent = plant.category;
+            detailsButton.append(category);
+        }
+
+        detailsButton.addEventListener("click", () => openDetails(plant));
+
+        card.append(favoriteButton, detailsButton);
+        grid.append(card);
     }
-
-    const name = document.createElement("span");
-    name.className = "common-name";
-    name.textContent = plant.commonName || plant.scientificName;
-    detailsButton.append(name);
-
-    if (plant.scientificName) {
-        const scientificName = document.createElement("span");
-        scientificName.className = "scientific-name";
-        scientificName.textContent = plant.scientificName;
-        detailsButton.append(scientificName);
-    }
-
-    if (plant.category) {
-        const category = document.createElement("span");
-        category.className = "card-category";
-        category.textContent = plant.category;
-        detailsButton.append(category);
-    }
-
-    detailsButton.addEventListener("click", () => openDetails(plant));
-
-    card.append(favoriteButton, detailsButton);
-    grid.append(card);
 }
-}
-
 
 function addDetail(list, label, value) {
     if (!value) return;
@@ -230,6 +227,7 @@ function addDetail(list, label, value) {
 
     list.append(term, description);
 }
+
 async function loadGbifInfo(plant, container) {
     const section = document.createElement("section");
     section.className = "gbif-info";
@@ -269,33 +267,47 @@ async function loadGbifInfo(plant, container) {
             return;
         }
 
-        
+        // Seconda chiamata API GBIF per il numero di osservazioni registrate
+        let occurrencesCount = null;
+        if (data.usageKey) {
+            const countUrl = new URL("https://api.gbif.org/v1/occurrence/count");
+            countUrl.searchParams.set("taxonKey", data.usageKey);
+            const countRes = await fetch(countUrl);
+            if (countRes.ok) {
+                const countNumber = await countRes.json();
+                if (typeof countNumber === "number") {
+                    occurrencesCount = countNumber.toLocaleString("it-IT");
+                }
+            }
+        }
 
         const details = document.createElement("dl");
 
-if (data.genus && data.genus !== plant.scientificName) {
-    addDetail(details, "Genere", data.genus);
-}
+        if (data.genus && data.genus !== plant.scientificName) {
+            addDetail(details, "Genere", data.genus);
+        }
 
-if (data.rank) {
-    addDetail(details, "Rango", data.rank);
-}
+        if (data.rank) {
+            addDetail(details, "Rango", data.rank);
+        }
 
-if (details.children.length > 0) {
-    message.remove();
-    section.append(details);
-} else {
-    message.textContent =
-        "GBIF non ha trovato informazioni aggiuntive da mostrare.";
-    return;
-}
+        if (occurrencesCount !== null) {
+            addDetail(details, "Osservazioni registrate", occurrencesCount);
+        }
 
-
+        if (details.children.length > 0) {
+            message.remove();
+            section.append(details);
+        } else {
+            message.textContent =
+                "GBIF non ha trovato informazioni aggiuntive da mostrare.";
+            return;
+        }
 
         const source = document.createElement("p");
         source.className = "plant-source";
         source.textContent =
-            "Fonte: GBIF Species API. La licenza dipende dai dati e dai dataset d’origine; consultare i metadati GBIF prima di riutilizzare o redistribuire queste informazioni.";
+            "Fonte: GBIF Species & Occurrence API. La licenza dipende dai dati e dai dataset d’origine; consultare i metadati GBIF prima di riutilizzare o redistribuire queste informazioni.";
 
         const link = document.createElement("a");
         link.href = `https://www.gbif.org/species/${encodeURIComponent(data.usageKey)}`;
@@ -361,12 +373,11 @@ function openDetails(plant) {
         content.append(source);
     }
 
-   article.append(content);
-dialogContent.append(article);
-openPlantDialog();
+    article.append(content);
+    dialogContent.append(article);
+    openPlantDialog();
 
-loadGbifInfo(plant, content);
-
+    loadGbifInfo(plant, content);
 }
 
 searchInput.addEventListener("input", renderPlants);

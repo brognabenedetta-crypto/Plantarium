@@ -838,3 +838,27 @@ footer {
     outline: 2px solid #B42F4E;
     outline-offset: 3px;
 }
+
+/* Crediti immagini nel footer */
+footer .footer-credits {
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+footer .footer-credits a {
+    color: #B42F4E;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+footer .footer-credits a:hover {
+    opacity: 0.8;
+}
+
+footer .footer-credits a:focus-visible {
+    outline: 2px solid #B42F4E;
+    outline-offset: 3px;
+    border-radius: 2px;
+}

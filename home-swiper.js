@@ -15,7 +15,7 @@ function clean(value) {
 
 async function fetchGbifInfo(scientificName) {
     if (!scientificName) {
-        return { genus: "N/D", rank: "N/D" };
+        return { genus: "N/D", rank: "N/D", occurrences: "N/D" };
     }
 
     const url = new URL("https://api.gbif.org/v1/species/match");
@@ -31,12 +31,27 @@ async function fetchGbifInfo(scientificName) {
     const data = await response.json();
 
     if (!data.scientificName || data.matchType === "NONE") {
-        return { genus: "Non trovato", rank: "Non trovato" };
+        return { genus: "Non trovato", rank: "Non trovato", occurrences: "N/D" };
+    }
+
+    // Seconda chiamata API GBIF per il numero di osservazioni registrate
+    let occurrences = "N/D";
+    if (data.usageKey) {
+        const countUrl = new URL("https://api.gbif.org/v1/occurrence/count");
+        countUrl.searchParams.set("taxonKey", data.usageKey);
+        const countRes = await fetch(countUrl);
+        if (countRes.ok) {
+            const countNum = await countRes.json();
+            if (typeof countNum === "number") {
+                occurrences = countNum.toLocaleString("it-IT");
+            }
+        }
     }
 
     return {
         genus: data.genus || "N/D",
-        rank: data.rank || "N/D"
+        rank: data.rank || "N/D",
+        occurrences
     };
 }
 
@@ -99,12 +114,18 @@ async function initHomeSwiper() {
             return;
         }
 
+        let gbifHasError = false;
+
         const gbifDataList = await Promise.all(
             representativePlants.map(plant =>
-                fetchGbifInfo(plant.scientificName).catch(() => ({
-                    genus: "Non disponibile",
-                    rank: "Non disponibile"
-                }))
+                fetchGbifInfo(plant.scientificName).catch(() => {
+                    gbifHasError = true;
+                    return {
+                        genus: "Non disponibile",
+                        rank: "Non disponibile",
+                        occurrences: "Non disponibile"
+                    };
+                })
             )
         );
 
@@ -168,15 +189,33 @@ async function initHomeSwiper() {
             const ddRank = document.createElement("dd");
             ddRank.textContent = gbif.rank;
 
-            gbifBox.append(dtGenus, ddGenus, dtRank, ddRank);
+            const dtOcc = document.createElement("dt");
+            dtOcc.textContent = "Osservazioni (GBIF)";
+            const ddOcc = document.createElement("dd");
+            ddOcc.textContent = gbif.occurrences;
+
+            gbifBox.append(dtGenus, ddGenus, dtRank, ddRank, dtOcc, ddOcc);
             body.append(gbifBox);
+
+            // Fonte e licenza vicino ai dati GBIF (richiesta al punto 3 del bando)
+            const sourceNote = document.createElement("p");
+            sourceNote.className = "plant-source";
+            sourceNote.style.marginTop = "12px";
+            sourceNote.style.fontSize = "0.68rem";
+            sourceNote.textContent = "Fonte: GBIF Species & Occurrence API (licenza secondo i dataset d’origine).";
+            body.append(sourceNote);
 
             card.append(body);
             slide.append(card);
             swiperWrapper.append(slide);
         });
 
-        statusEl.hidden = true;
+        if (gbifHasError) {
+            statusEl.textContent = "Avviso: il servizio esterno GBIF non risponde al momento, ma l’archivio resta consultabile.";
+            statusEl.hidden = false;
+        } else {
+            statusEl.hidden = true;
+        }
 
         new Swiper(".plant-swiper", {
             slidesPerView: 1,
@@ -196,6 +235,7 @@ async function initHomeSwiper() {
         });
     } catch (error) {
         statusEl.textContent = "Errore nel caricamento delle tipologie o dei dati GBIF.";
+        statusEl.hidden = false;
         console.error(error);
     }
 }
