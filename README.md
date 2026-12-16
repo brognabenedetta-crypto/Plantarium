@@ -16,7 +16,8 @@ Informazioni scientifiche da GBIF: genere della pianta e Rango.
 
 ## Libreria da CDN
 
-??? DA CAPIRE
+- Supabase: schede delle piante
+- Swiper: invita dalla home a scoprire le piante in archivio
 
 ## AI
 

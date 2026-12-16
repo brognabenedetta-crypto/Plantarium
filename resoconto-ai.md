@@ -49,3 +49,6 @@ Aggiunto al file JavaScript la logica per salvare e rimuovere i preferiti in loc
 In renderPlants()  sostituito il blocco che crea le schede per aggiungere, su ciascuna pianta, un pulsante per aprire i dettagli e un cuore per gestire i preferiti.
 Aggiunto regole CSS per l’aspetto dei pulsanti e delle schede aggiornate.
 Scritto il codice completo di plant-care.html: mostra le piante salvate, permette di rimuoverle dai preferiti e include un link al Plant archive quando non ce ne sono.
+Integrazione libreria da CDN: swiper
+Configurazione responsive dello slider: Impostato lo Swiper con slidesPerView: 1 e loop: true, garantendo la visualizzazione di una sola pianta alla volta su tutte le viewport (375 px, 768 px e 1280 px) con frecce laterali e pallini di paginazione.
+Inserita la nuova sezione dedicata al carosello sotto i testi introduttivi della Home, seguita da un riquadro con invito e collegamento diretto alla pagina plant-archive.html.
