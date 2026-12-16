@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant care | Plantarium</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .care-intro {
+            margin: 12px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .care-card {
+            position: relative;
+            min-width: 0;
+            padding: 9px 9px 12px;
+            border: 1px solid #e2e2d4;
+            background: #fbfaf1;
+            color: #59602f;
+        }
+
+        .care-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            background: #eeeee3;
+        }
+
+        .care-card .common-name {
+            display: block;
+            margin-top: 10px;
+            color: #B42F4E;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.15rem;
+        }
+
+        .care-card .scientific-name {
+            display: block;
+            min-height: 2.4em;
+            margin-top: 3px;
+            color: #777b63;
+            font-size: 0.65rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .care-card .card-category {
+            display: block;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid #deded0;
+            color: #B42F4E;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .remove-favorite {
+            display: block;
+            width: 100%;
+            min-height: 40px;
+            margin-top: 12px;
+            padding: 8px 10px;
+            border: 1px solid #B42F4E;
+            border-radius: 2px;
+            background: transparent;
+            color: #B42F4E;
+            font: inherit;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .remove-favorite:hover {
+            background: #FEB3BD;
+        }
+
+        .remove-favorite:focus-visible {
+            outline: 2px solid #B42F4E;
+            outline-offset: 3px;
+        }
+
+        .care-empty {
+            grid-column: 1 / -1;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .care-empty a {
+            color: #B42F4E;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="site-name" href="index.html">Plantarium</a>
+
+        <nav aria-label="Navigazione principale">
+            <a href="index.html">Home</a>
+            <a href="plant-archive.html">Plant archive</a>
+            <a href="plant-care.html" aria-current="page">Plant care</a>
+        </nav>
+    </header>
+
+    <main class="archive-page">
+        <section class="archive-heading">
+            <p class="eyebrow">La tua selezione</p>
+            <h1>Plant care</h1>
+            <p class="care-intro">
+                Qui trovi le piante che hai aggiunto ai preferiti.
+            </p>
+        </section>
+
+        <p id="favorites-status" class="results-count" role="status" aria-live="polite"></p>
+        <section
+            id="favorites-grid"
+            class="plant-grid"
+            aria-label="Le tue piante preferite"
+        ></section>
+    </main>
+
+    <footer>
+        <p>Plantarium - 2026</p>
+    </footer>
+
+    <script>
+        const FAVORITES_KEY = "plantarium-favorites";
+        const favoritesGrid = document.querySelector("#favorites-grid");
+        const favoritesStatus = document.querySelector("#favorites-status");
+
+        function getFavorites() {
+            try {
+                const favorites = JSON.parse(
+                    localStorage.getItem(FAVORITES_KEY)
+                );
+
+                return Array.isArray(favorites) ? favorites : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function renderFavorites() {
+            const favorites = getFavorites();
+            favoritesGrid.replaceChildren();
+
+            if (favorites.length === 0) {
+                favoritesStatus.textContent = "Non hai ancora piante preferite.";
+
+                const message = document.createElement("p");
+                message.className = "care-empty";
+                message.append(
+                    document.createTextNode(
+                        "Vai al "
+                    )
+                );
+
+                const link = document.createElement("a");
+                link.href = "plant-archive.html";
+                link.textContent = "Plant archive";
+
+                message.append(
+                    link,
+                    document.createTextNode(" per aggiungere una pianta ai preferiti.")
+                );
+
+                favoritesGrid.append(message);
+                return;
+            }
+
+            favoritesStatus.textContent =
+                favorites.length === 1
+                    ? "1 pianta preferita"
+                    : `${favorites.length} piante preferite`;
+
+            for (const plant of favorites) {
+                const card = document.createElement("article");
+                card.className = "care-card";
+
+                if (plant.image) {
+                    const image = document.createElement("img");
+                    image.src = plant.image;
+                    image.alt = `Immagine di ${plant.commonName || plant.scientificName || "pianta"}`;
+                    image.loading = "lazy";
+                    card.append(image);
+                }
+
+                const name = document.createElement("span");
+                name.className = "common-name";
+                name.textContent = plant.commonName || plant.scientificName || "Pianta";
+                card.append(name);
+
+                if (plant.scientificName) {
+                    const scientificName = document.createElement("span");
+                    scientificName.className = "scientific-name";
+                    scientificName.textContent = plant.scientificName;
+                    card.append(scientificName);
+                }
+
+                if (plant.category) {
+                    const category = document.createElement("span");
+                    category.className = "card-category";
+                    category.textContent = plant.category;
+                    card.append(category);
+                }
+
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "remove-favorite";
+                removeButton.textContent = "Rimuovi dai preferiti";
+                removeButton.setAttribute(
+                    "aria-label",
+                    `Rimuovi ${plant.commonName || plant.scientificName || "la pianta"} dai preferiti`
+                );
+
+                removeButton.addEventListener("click", () => {
+                    const updatedFavorites = getFavorites().filter(
+                        favorite => String(favorite.id) !== String(plant.id)
+                    );
+
+                    localStorage.setItem(
+                        FAVORITES_KEY,
+                        JSON.stringify(updatedFavorites)
+                    );
+
+                    renderFavorites();
+                });
+
+                card.append(removeButton);
+                favoritesGrid.append(card);
+            }
+        }
+
+        renderFavorites();
+    </script>
+</body>
+</html>

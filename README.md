@@ -1,17 +1,27 @@
 # Plantarium
 
-Sito è un archivio di piante esotiche,consulatbile per categorie e con schede informative personalizzate.
+DEVO SCRIVERE IL BRIEF
+A CHI SI RIVOLGE IL SITO
+A COSA SERVE
 
-## Tecnologie
+## Pagine
 
-- HTML e CSS
-- JavaScript
-- Supabase per i dati dell’archivio
-- GBIF per le informazioni aggiuntive richieste dalla pagina
+- Home
+- Plant archive
+- Plant care
 
-## Avvio
+## API esterna
 
-Aprire `index.html` nel browser.  
+Informazioni scientifiche da GBIF: genere della pianta e Rango.
+
+## Libreria da CDN
+
+??? DA CAPIRE
+
+## AI
+
+- Duck.ai: scrittura del sito
+- Gemini: ricerca delle fonti e idee
 
 ## Fonti e attribuzioni
 

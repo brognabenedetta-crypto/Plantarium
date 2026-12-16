@@ -41,3 +41,11 @@ Creato la tabella su Supabase e integrate in plant-archive.html
 15/12/2026
  CSS stato aggiornato per usare Inter nel body e nella navigazione, Playfair Display per i titoli principali e Inter per i titoli secondari. È stato indicato di rimuovere la regola @font-face di Arsenica e di caricare i font Google Fonts nell’<head> di ogni pagina. Sono state inoltre individuate regole duplicate o in conflitto per .dialog-plant h2 e .gbif-info h3, la mancanza del blocco .intro-text e una regola incompleta per le animazioni ridotte.
  Scritto il README con tutte le informazioni relative al sito, link, licenze e permessi.
+
+ 16/12/2026
+ Bloccato lo scroll della pagina e della finestra di dialogo
+Aggiunta la funzione dei preferiti e una nuova pagina Plant care.
+Aggiunto al file JavaScript la logica per salvare e rimuovere i preferiti in localStorage, usando la chiave "plantarium-favorites".
+In renderPlants()  sostituito il blocco che crea le schede per aggiungere, su ciascuna pianta, un pulsante per aprire i dettagli e un cuore per gestire i preferiti.
+Aggiunto regole CSS per l’aspetto dei pulsanti e delle schede aggiornate.
+Scritto il codice completo di plant-care.html: mostra le piante salvate, permette di rimuoverle dai preferiti e include un link al Plant archive quando non ce ne sono.

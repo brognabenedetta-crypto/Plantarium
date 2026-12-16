@@ -349,6 +349,14 @@ footer {
     backdrop-filter: blur(4px);
 }
 
+.plant-dialog {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+
+
 .dialog-close {
     position: absolute;
     top: 12px;
@@ -555,4 +563,51 @@ footer {
     .plant-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
+}
+
+.plant-card {
+    position: relative;
+    padding: 9px 9px 12px;
+    border: 1px solid #e2e2d4;
+    background: #fbfaf1;
+    color: #59602f;
+    text-align: left;
+}
+
+.plant-card-details {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.plant-card-details:focus-visible,
+.favorite-button:focus-visible {
+    outline: 2px solid #B42F4E;
+    outline-offset: 3px;
+}
+
+.favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #fbfaf1;
+    color: #B42F4E;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.favorite-button:hover {
+    background: #FEB3BD;
 }

@@ -16,6 +16,39 @@ const dialogContent = document.querySelector("#dialog-content");
 const closeButton = document.querySelector("#dialog-close");
 
 let plants = [];
+const FAVORITES_KEY = "plantarium-favorites";
+
+function getFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveFavorites(favorites) {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+}
+
+function toggleFavorite(plant) {
+    const favorites = getFavorites();
+    const plantId = String(plant.id);
+
+    const index = favorites.findIndex(
+        favorite => String(favorite.id) === plantId
+    );
+
+    if (index >= 0) {
+        favorites.splice(index, 1);
+    } else {
+        // Salva i dati della pianta, così Plant care può mostrarli.
+        favorites.push(plant);
+    }
+
+    saveFavorites(favorites);
+    renderPlants();
+}
+
 
 function clean(value) {
     return String(value ?? "").trim();
@@ -115,46 +148,76 @@ function renderPlants() {
 
     status.hidden = true;
 
-    for (const plant of visiblePlants) {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "plant-card";
-        card.setAttribute(
-            "aria-label",
-            `Apri la scheda di ${plant.commonName || plant.scientificName}`
-        );
+   for (const plant of visiblePlants) {
+    const card = document.createElement("article");
+    card.className = "plant-card";
 
-        if (plant.image) {
-            const image = document.createElement("img");
-            image.src = plant.image;
-            image.alt = `Immagine di ${plant.commonName || plant.scientificName}`;
-            image.loading = "lazy";
-            card.append(image);
-        }
+    // Pulsante del cuore
+    const favoriteButton = document.createElement("button");
+    favoriteButton.type = "button";
+    favoriteButton.className = "favorite-button";
 
-        const name = document.createElement("span");
-        name.className = "common-name";
-        name.textContent = plant.commonName || plant.scientificName;
-        card.append(name);
+    const favorites = getFavorites();
+    const isFavorite = favorites.some(
+        favorite => String(favorite.id) === String(plant.id)
+    );
 
-        if (plant.scientificName) {
-            const scientificName = document.createElement("span");
-            scientificName.className = "scientific-name";
-            scientificName.textContent = plant.scientificName;
-            card.append(scientificName);
-        }
+    favoriteButton.textContent = isFavorite ? "♥" : "♡";
+    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+    favoriteButton.setAttribute(
+        "aria-label",
+        isFavorite
+            ? `Rimuovi ${plant.commonName || plant.scientificName} dai preferiti`
+            : `Aggiungi ${plant.commonName || plant.scientificName} ai preferiti`
+    );
 
-        if (plant.category) {
-            const category = document.createElement("span");
-            category.className = "card-category";
-            category.textContent = plant.category;
-            card.append(category);
-        }
+    favoriteButton.addEventListener("click", () => {
+        toggleFavorite(plant);
+    });
 
-        card.addEventListener("click", () => openDetails(plant));
-        grid.append(card);
+    // Pulsante che apre i dettagli della pianta
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className = "plant-card-details";
+    detailsButton.setAttribute(
+        "aria-label",
+        `Apri la scheda di ${plant.commonName || plant.scientificName}`
+    );
+
+    if (plant.image) {
+        const image = document.createElement("img");
+        image.src = plant.image;
+        image.alt = `Immagine di ${plant.commonName || plant.scientificName}`;
+        image.loading = "lazy";
+        detailsButton.append(image);
     }
+
+    const name = document.createElement("span");
+    name.className = "common-name";
+    name.textContent = plant.commonName || plant.scientificName;
+    detailsButton.append(name);
+
+    if (plant.scientificName) {
+        const scientificName = document.createElement("span");
+        scientificName.className = "scientific-name";
+        scientificName.textContent = plant.scientificName;
+        detailsButton.append(scientificName);
+    }
+
+    if (plant.category) {
+        const category = document.createElement("span");
+        category.className = "card-category";
+        category.textContent = plant.category;
+        detailsButton.append(category);
+    }
+
+    detailsButton.addEventListener("click", () => openDetails(plant));
+
+    card.append(favoriteButton, detailsButton);
+    grid.append(card);
 }
+}
+
 
 function addDetail(list, label, value) {
     if (!value) return;
@@ -300,7 +363,7 @@ function openDetails(plant) {
 
    article.append(content);
 dialogContent.append(article);
-dialog.showModal();
+openPlantDialog();
 
 loadGbifInfo(plant, content);
 
@@ -318,3 +381,23 @@ dialog.addEventListener("click", event => {
 });
 
 loadPlants();
+
+let scrollPosition = 0;
+
+function openPlantDialog() {
+    scrollPosition = window.scrollY;
+
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollPosition}px`;
+    document.body.style.width = "100%";
+
+    document.getElementById("plant-dialog").showModal();
+}
+
+document.getElementById("plant-dialog").addEventListener("close", () => {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+
+    window.scrollTo(0, scrollPosition);
+});
