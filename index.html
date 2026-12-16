@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plantarium</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 
-
+    <!-- CSS di Swiper.js da CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Librerie JS da CDN: Supabase e Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="home-swiper.js" defer></script>
 </head>
 
 <body>
@@ -18,27 +24,63 @@
         <a class="site-name" href="index.html">Plantarium</a>
 
         <nav aria-label="Navigazione principale">
-            <a href="index.html">Home</a>
+            <a href="index.html" aria-current="page">Home</a>
             <a href="plant-archive.html">Plant archive</a>
             <a href="plant-care.html">Plant care</a>
         </nav>
     </header>
 
-    <main class="intro">
-        <div class="intro-image">
-            <img src="assets/fiore di loto home.jpg" alt="">
-        </div>
+    <main>
+        <section class="intro">
+            <div class="intro-image">
+                <img src="assets/fiore di loto home.jpg" alt="Fiore di loto">
+            </div>
 
-        <section class="intro-text">
-            <h1>Il mondo delle piante</h1>
-            <p>
-                Plantarium è uno spazio dedicato a scoprire le piante, conoscere
-                le diverse specie e imparare a prendersene cura.
+            <div class="intro-text">
+                <h1>Il mondo delle piante</h1>
+                <p>
+                    Plantarium è uno spazio dedicato a scoprire le piante, conoscere
+                    le diverse specie e imparare a prendersene cura.
+                </p>
+                <p>
+                    Esplora l’archivio botanico e trova informazioni utili per
+                    apprezzare la biodiversità che ci circonda.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sezione Swiper per tipologia + API GBIF -->
+        <section class="home-gbif" aria-labelledby="gbif-carousel-title">
+            <div class="home-gbif-header">
+                <p class="eyebrow">Esplora per tipologia</p>
+                <h2 id="gbif-carousel-title">Uno sguardo alle categorie botaniche</h2>
+                <p>
+                    Una selezione rappresentativa per ogni tipologia del catalogo,
+                    arricchita con <strong>Genere</strong> e <strong>Rango</strong>
+                    recuperati dalle API scientifiche di GBIF.
+                </p>
+            </div>
+
+            <p id="swiper-status" class="results-count" role="status" aria-live="polite">
+                Caricamento tipologie e dati GBIF…
             </p>
-            <p>
-                Esplora l’archivio botanico e trova informazioni utili per
-                apprezzare la biodiversità che ci circonda.
-            </p>
+
+            <!-- Contenitore esterno con frecce ai lati e 1 sola card visibile -->
+            <div class="swiper-outer">
+                <div class="swiper plant-swiper">
+                    <div class="swiper-wrapper" id="gbif-swiper-wrapper"></div>
+                </div>
+
+                <div class="swiper-button-prev" aria-label="Tipologia precedente"></div>
+                <div class="swiper-button-next" aria-label="Tipologia successiva"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <!-- Invito ad esplorare l'archivio -->
+            <div class="archive-cta">
+                <p>Vuoi scoprire tutte le specie e consultare le schede complete?</p>
+                <a class="archive-cta-link" href="plant-archive.html">Esplora l’archivio</a>
+            </div>
         </section>
     </main>
 

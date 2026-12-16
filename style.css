@@ -1,6 +1,6 @@
-
-
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -11,7 +11,6 @@ body {
     color: #8E9A2E;
     background-color: #F5F7CF;
 }
-
 
 .topbar {
     position: sticky;
@@ -34,7 +33,6 @@ body {
     font-weight: 400;
     text-decoration: none;
 }
-
 
 nav {
     display: flex;
@@ -90,7 +88,6 @@ nav a:hover {
     padding: 8%;
 }
 
-
 .intro-text h1,
 .archive-heading h1 {
     color: #B42F4E;
@@ -106,8 +103,6 @@ nav a:hover {
     font-family: "Inter", Arial, sans-serif;
     font-weight: 700;
 }
-
-
 
 .intro-text p {
     font-size: 0.9rem;
@@ -265,6 +260,7 @@ footer {
 }
 
 .plant-card {
+    position: relative;
     min-width: 0;
     padding: 9px 9px 12px;
     border: 1px solid #e2e2d4;
@@ -336,7 +332,9 @@ footer {
     max-width: none;
     max-height: min(86vh, 760px);
     padding: 0;
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     border: 1px solid #e2e2d4;
     border-radius: 14px;
     background: #fbfaf1;
@@ -348,14 +346,6 @@ footer {
     background: rgb(38 40 25 / 62%);
     backdrop-filter: blur(4px);
 }
-
-.plant-dialog {
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-}
-
-
 
 .dialog-close {
     position: absolute;
@@ -530,7 +520,6 @@ footer {
     }
 }
 
-
 /* Griglia e controlli responsive */
 @media (max-width: 600px) {
     .plant-grid {
@@ -563,15 +552,6 @@ footer {
     .plant-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-}
-
-.plant-card {
-    position: relative;
-    padding: 9px 9px 12px;
-    border: 1px solid #e2e2d4;
-    background: #fbfaf1;
-    color: #59602f;
-    text-align: left;
 }
 
 .plant-card-details {
@@ -610,4 +590,251 @@ footer {
 
 .favorite-button:hover {
     background: #FEB3BD;
+}
+
+/* =========================================================
+   SEZIONE SWIPER (1 PIANTA ALLA VOLTA) + GBIF NELLA HOME
+   ========================================================= */
+.home-gbif {
+    width: min(1100px, 90%);
+    margin: 20px auto 75px;
+    padding-top: 45px;
+    border-top: 1px solid #c8cec5;
+}
+
+.home-gbif-header {
+    margin-bottom: 28px;
+}
+
+.home-gbif-header .eyebrow {
+    margin: 0 0 8px;
+    color: #B42F4E;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.home-gbif-header h2 {
+    margin: 0 0 10px;
+    color: #B42F4E;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+}
+
+.home-gbif-header p:last-child {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.swiper-outer {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 56px 44px;
+}
+
+.plant-swiper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.plant-swiper .swiper-slide {
+    width: 100%;
+    height: auto;
+}
+
+.swiper-plant-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+    min-height: 360px;
+    border: 1px solid #e2e2d4;
+    background: #fbfaf1;
+    color: #59602f;
+    user-select: none;
+}
+
+.swiper-plant-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    background: #eeeee3;
+}
+
+.swiper-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 34px;
+}
+
+.swiper-category {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #B42F4E;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.swiper-card-body h3 {
+    margin: 0;
+    color: #B42F4E;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+}
+
+.swiper-card-body .scientific-name {
+    margin: 4px 0 14px;
+    color: #777b63;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.swiper-description {
+    margin: 0 0 18px;
+    color: #626b2b;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.swiper-gbif-data {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #deded0;
+    font-size: 0.8rem;
+}
+
+.swiper-gbif-data dt {
+    color: #B42F4E;
+    font-weight: 700;
+}
+
+.swiper-gbif-data dd {
+    margin: 0;
+    color: #59602f;
+}
+
+/* Frecce avanti/indietro ai lati */
+.swiper-outer .swiper-button-prev {
+    left: 0;
+}
+
+.swiper-outer .swiper-button-next {
+    right: 0;
+}
+
+.swiper-outer .swiper-button-next,
+.swiper-outer .swiper-button-prev {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e2e2d4;
+    border-radius: 50%;
+    background-color: #fbfaf1;
+    color: #B42F4E;
+    box-shadow: 0 4px 12px rgb(38 40 25 / 12%);
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.swiper-outer .swiper-button-next:hover,
+.swiper-outer .swiper-button-prev:hover {
+    background-color: #FEB3BD;
+}
+
+.swiper-outer .swiper-button-next::after,
+.swiper-outer .swiper-button-prev::after {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.swiper-outer .swiper-pagination {
+    bottom: 8px;
+}
+
+.swiper-outer .swiper-pagination-bullet {
+    background: #8E9A2E;
+    opacity: 0.35;
+}
+
+.swiper-outer .swiper-pagination-bullet-active {
+    background: #B42F4E;
+    opacity: 1;
+}
+
+/* Adattamento mobile (375px) */
+@media (max-width: 680px) {
+    .swiper-outer {
+        padding: 0 0 44px;
+    }
+
+    .swiper-plant-card {
+        grid-template-columns: 1fr;
+    }
+
+    .swiper-plant-card img {
+        height: 240px;
+    }
+
+    .swiper-card-body {
+        padding: 22px 20px;
+    }
+
+    .swiper-outer .swiper-button-prev {
+        left: 10px;
+        top: 120px;
+    }
+
+    .swiper-outer .swiper-button-next {
+        right: 10px;
+        top: 120px;
+    }
+}
+
+/* Invito ad esplorare l'archivio */
+.archive-cta {
+    max-width: 860px;
+    margin: 24px auto 0;
+    padding: 26px 24px;
+    border: 1px solid #e2e2d4;
+    background: #fbfaf1;
+    text-align: center;
+}
+
+.archive-cta p {
+    margin: 0 0 14px;
+    color: #626b2b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.archive-cta-link {
+    display: inline-block;
+    padding: 11px 24px;
+    border: 1px solid #B42F4E;
+    border-radius: 2px;
+    background-color: #B42F4E;
+    color: #fbfaf1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.archive-cta-link:hover {
+    background-color: transparent;
+    color: #B42F4E;
+}
+
+.archive-cta-link:focus-visible {
+    outline: 2px solid #B42F4E;
+    outline-offset: 3px;
 }
