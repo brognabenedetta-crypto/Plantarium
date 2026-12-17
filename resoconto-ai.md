@@ -58,3 +58,7 @@ Citazione della fonte e della licenza: Inserita la dicitura "Fonte: GBIF Species
 Gestione isolata degli errori API: Aggiunto il controllo gbifHasError in home-swiper.js affinché, in caso di mancata risposta o indirizzo errato dell'API GBIF, compaia un avviso dedicato nella sezione senza bloccare la visualizzazione delle immagini e delle descrizioni caricate da Supabase.
 Pulizia del codice: Rimosse le dichiarazioni duplicate e i blocchi residui di codice in home-swiper.js e plant-archive.js che causavano errori di sintassi (SyntaxError).
 Compilato il readme con il brief e motivate le scelte fatte.
+
+17/12/2026
+Cambiato leggernete lo stile del sito
+Aggiunto delle foto personalizzate nello swiper nella home
