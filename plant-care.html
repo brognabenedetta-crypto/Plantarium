@@ -13,93 +13,100 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .care-intro {
-            margin: 12px 0 0;
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
+.care-intro {
+    margin: 12px auto 0;
+    max-width: 52ch;
+    color: var(--olive);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
 
-        .care-card {
-            position: relative;
-            min-width: 0;
-            padding: 9px 9px 12px;
-            border: 1px solid #e2e2d4;
-            background: #fbfaf1;
-            color: #59602f;
-        }
+.care-card {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--olive);
+    text-align: center;
+}
 
-        .care-card img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            background: #eeeee3;
-        }
+.care-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--blush-soft);
+}
 
-        .care-card .common-name {
-            display: block;
-            margin-top: 10px;
-            color: #B42F4E;
-            font-family: "Playfair Display", Georgia, serif;
-            font-size: 1.15rem;
-        }
+.care-card .common-name {
+    display: block;
+    margin-top: 14px;
+    color: var(--berry);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+}
 
-        .care-card .scientific-name {
-            display: block;
-            min-height: 2.4em;
-            margin-top: 3px;
-            color: #777b63;
-            font-size: 0.65rem;
-            font-style: italic;
-            line-height: 1.5;
-        }
+.care-card .scientific-name {
+    display: block;
+    min-height: 2.2em;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-style: italic;
+    line-height: 1.45;
+}
 
-        .care-card .card-category {
-            display: block;
-            margin-top: 8px;
-            padding-top: 7px;
-            border-top: 1px solid #deded0;
-            color: #B42F4E;
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
+.care-card .card-category {
+    display: block;
+    margin-top: 6px;
+    color: var(--olive);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
 
-        .remove-favorite {
-            display: block;
-            width: 100%;
-            min-height: 40px;
-            margin-top: 12px;
-            padding: 8px 10px;
-            border: 1px solid #B42F4E;
-            border-radius: 2px;
-            background: transparent;
-            color: #B42F4E;
-            font: inherit;
-            font-size: 0.75rem;
-            cursor: pointer;
-        }
+.remove-favorite {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 14px;
+    padding: 8px 10px;
+    border: 1px solid var(--berry);
+    border-radius: 0;
+    background: transparent;
+    color: var(--berry);
+    font: inherit;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+}
 
-        .remove-favorite:hover {
-            background: #FEB3BD;
-        }
+.remove-favorite:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+}
 
-        .remove-favorite:focus-visible {
-            outline: 2px solid #B42F4E;
-            outline-offset: 3px;
-        }
+.remove-favorite:focus-visible {
+    outline: 1px solid var(--berry);
+    outline-offset: 3px;
+}
 
-        .care-empty {
-            grid-column: 1 / -1;
-            padding: 25px 0;
-            text-align: center;
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
+.care-empty {
+    grid-column: 1 / -1;
+    padding: 25px 0;
+    text-align: center;
+    color: var(--olive);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
 
-        .care-empty a {
-            color: #B42F4E;
-        }
+.care-empty a {
+    color: var(--berry);
+    text-underline-offset: 4px;
+}
     </style>
 </head>
 

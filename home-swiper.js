@@ -9,6 +9,14 @@ const supabaseClient = window.supabase.createClient(
 const statusEl = document.querySelector("#swiper-status");
 const swiperWrapper = document.querySelector("#gbif-swiper-wrapper");
 
+// SCRIVI QUI I NOMI DELLE TUE NUOVE FOTO (dentro la cartella assets/)
+const SWIPER_CUSTOM_IMAGES = {
+    "monstera": "assets/monstera swiper.jpg",
+    "uccello del paradiso": "assets/uccello del paradiso swiper.jpg",
+    "pothos": "assets/photos swiper.jpg",
+    "photos": "assets/photos swiper.jpg"
+};
+
 function clean(value) {
     return String(value ?? "").trim();
 }
@@ -34,7 +42,6 @@ async function fetchGbifInfo(scientificName) {
         return { genus: "Non trovato", rank: "Non trovato", occurrences: "N/D" };
     }
 
-    // Seconda chiamata API GBIF per il numero di osservazioni registrate
     let occurrences = "N/D";
     if (data.usageKey) {
         const countUrl = new URL("https://api.gbif.org/v1/occurrence/count");
@@ -140,9 +147,15 @@ async function initHomeSwiper() {
             const card = document.createElement("article");
             card.className = "swiper-plant-card";
 
-            if (plant.image) {
+            const customImage =
+                SWIPER_CUSTOM_IMAGES[plant.commonName.toLocaleLowerCase("it")] ||
+                SWIPER_CUSTOM_IMAGES[plant.category.toLocaleLowerCase("it")];
+
+            const imageSrc = customImage || plant.image;
+
+            if (imageSrc) {
                 const img = document.createElement("img");
-                img.src = plant.image;
+                img.src = imageSrc;
                 img.alt = `Immagine di ${plant.commonName || plant.scientificName}`;
                 img.loading = "lazy";
                 card.append(img);
@@ -197,7 +210,6 @@ async function initHomeSwiper() {
             gbifBox.append(dtGenus, ddGenus, dtRank, ddRank, dtOcc, ddOcc);
             body.append(gbifBox);
 
-            // Fonte e licenza vicino ai dati GBIF (richiesta al punto 3 del bando)
             const sourceNote = document.createElement("p");
             sourceNote.className = "plant-source";
             sourceNote.style.marginTop = "12px";
