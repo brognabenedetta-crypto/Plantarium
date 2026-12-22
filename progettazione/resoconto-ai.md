@@ -72,3 +72,6 @@ Abbiamo inserito i filtri rapidi per difficoltà in alto (Tutte, Facile, Media, 
 Abbiamo integrato un calendario mensile delle annaffiature con navigazione tra i mesi (‹ / ›): i giorni registrati si evidenziano in #FEB3BD con bordo #B42F4E e, cliccandoci sopra, mostrano l’elenco delle piante annaffiate in quella data.
 In fondo alla pagina è presente una guida generale in 3 colonne (Rinvaso, Pulizia e potatura, Concime) per mantenere contenuti utili anche quando non ci sono preferiti.
 Il file plant-care.html mantiene ancora il proprio blocco <style> interno perché le classi .care-* e del calendario non sono presenti in style.css; se si volesse un unico foglio di stile, andranno spostate lì prima di rimuovere <style> dall’HTML.
+Cambiato lo stile del sito, con palette e font
+Aggiornate le informazioni delle fonti su supabase
+Cambiata la visualizzazione delle schede di Plant care, in modo da renderle più leggibili.

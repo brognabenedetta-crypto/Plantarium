@@ -295,14 +295,75 @@ function renderFavorites() {
         const card = document.createElement("article");
         card.className = "care-card";
 
+        // Colonna sinistra: foto + azioni rapide
+        const mediaCol = document.createElement("div");
+        mediaCol.className = "care-card-media";
+
         if (plant.image) {
             const image = document.createElement("img");
             image.src = plant.image;
             image.alt = `Immagine di ${plantName}`;
             image.loading = "lazy";
-            card.append(image);
+            mediaCol.append(image);
         }
 
+        const waterStatus = document.createElement("p");
+        waterStatus.className = "water-status";
+        waterStatus.textContent = plantLog.lastWatered
+            ? `Ultima annaffiatura: ${plantLog.lastWatered}`
+            : "Nessuna annaffiatura registrata";
+
+        const waterBtn = document.createElement("button");
+        waterBtn.type = "button";
+        waterBtn.className = "water-btn";
+        waterBtn.textContent = "Segna come annaffiata oggi";
+        waterBtn.addEventListener("click", () => {
+            const updatedLogs = getCareLogs();
+            updatedLogs[plantId] = {
+                ...(updatedLogs[plantId] || {}),
+                lastWatered: formatToday()
+            };
+            saveCareLogs(updatedLogs);
+            waterStatus.textContent = `Ultima annaffiatura: ${updatedLogs[plantId].lastWatered}`;
+
+            const todayKey = getTodayKey();
+            const history = getWateringHistory();
+            if (!Array.isArray(history[todayKey])) {
+                history[todayKey] = [];
+            }
+            if (!history[todayKey].includes(plantName)) {
+                history[todayKey].push(plantName);
+                saveWateringHistory(history);
+            }
+            renderCalendar();
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-favorite";
+        removeButton.textContent = "Rimuovi dai preferiti";
+        removeButton.setAttribute("aria-label", `Rimuovi ${plantName} dai preferiti`);
+
+        removeButton.addEventListener("click", () => {
+            const updatedFavorites = getFavorites().filter(
+                favorite => String(favorite.id) !== plantId
+            );
+            localStorage.setItem(FAVORITES_KEY, JSON.stringify(updatedFavorites));
+            if (selectedDifficulty !== "all") {
+                const stillExists = updatedFavorites.some(
+                    p => (p.difficulty || "").trim() === selectedDifficulty
+                );
+                if (!stillExists) selectedDifficulty = "all";
+            }
+            renderFavorites();
+        });
+
+        const mediaActions = document.createElement("div");
+        mediaActions.className = "care-media-actions";
+        mediaActions.append(waterStatus, waterBtn, removeButton);
+        mediaCol.append(mediaActions);
+
+        // Colonna destra: titolo, schede tecniche e note personali
         const body = document.createElement("div");
         body.className = "care-card-body";
 
@@ -361,44 +422,8 @@ function renderFavorites() {
             body.append(specsWrap);
         }
 
-        const tracker = document.createElement("div");
-        tracker.className = "care-tracker";
-
-        const actionsRow = document.createElement("div");
-        actionsRow.className = "care-actions-row";
-
-        const waterStatus = document.createElement("p");
-        waterStatus.className = "water-status";
-        waterStatus.textContent = plantLog.lastWatered
-            ? `Ultima annaffiatura: ${plantLog.lastWatered}`
-            : "Nessuna annaffiatura registrata";
-
-        const waterBtn = document.createElement("button");
-        waterBtn.type = "button";
-        waterBtn.className = "water-btn";
-        waterBtn.textContent = "Segna come annaffiata oggi";
-        waterBtn.addEventListener("click", () => {
-            const updatedLogs = getCareLogs();
-            updatedLogs[plantId] = {
-                ...(updatedLogs[plantId] || {}),
-                lastWatered: formatToday()
-            };
-            saveCareLogs(updatedLogs);
-            waterStatus.textContent = `Ultima annaffiatura: ${updatedLogs[plantId].lastWatered}`;
-
-            const todayKey = getTodayKey();
-            const history = getWateringHistory();
-            if (!Array.isArray(history[todayKey])) {
-                history[todayKey] = [];
-            }
-            if (!history[todayKey].includes(plantName)) {
-                history[todayKey].push(plantName);
-                saveWateringHistory(history);
-            }
-            renderCalendar();
-        });
-
-        actionsRow.append(waterStatus, waterBtn);
+        const noteBlock = document.createElement("div");
+        noteBlock.className = "care-tracker";
 
         const noteLabel = document.createElement("label");
         noteLabel.className = "care-note-label";
@@ -420,31 +445,10 @@ function renderFavorites() {
             saveCareLogs(updatedLogs);
         });
 
-        tracker.append(actionsRow, noteLabel, noteInput);
-        body.append(tracker);
+        noteBlock.append(noteLabel, noteInput);
+        body.append(noteBlock);
 
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "remove-favorite";
-        removeButton.textContent = "Rimuovi dai preferiti";
-        removeButton.setAttribute("aria-label", `Rimuovi ${plantName} dai preferiti`);
-
-        removeButton.addEventListener("click", () => {
-            const updatedFavorites = getFavorites().filter(
-                favorite => String(favorite.id) !== plantId
-            );
-            localStorage.setItem(FAVORITES_KEY, JSON.stringify(updatedFavorites));
-            if (selectedDifficulty !== "all") {
-                const stillExists = updatedFavorites.some(
-                    p => (p.difficulty || "").trim() === selectedDifficulty
-                );
-                if (!stillExists) selectedDifficulty = "all";
-            }
-            renderFavorites();
-        });
-
-        body.append(removeButton);
-        card.append(body);
+        card.append(mediaCol, body);
         favoritesGrid.append(card);
     }
 
