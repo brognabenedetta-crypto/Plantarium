@@ -14,7 +14,7 @@ Plantarium permette di esplorare una collezione strutturata di specie botaniche 
 
 ## Sorgente dei dati e aggiornamento
 
-I dati delle piante sono archiviati nella tabella `piante` di **Supabase** (15 record).È possibile aggiungere o modificare le schede direttamente dalla dashboard di Supabase, senza intervenire sul codice del sito. La struttura completa della tabella e lo schema dei dati sono documentati in [`dati/SCHEMA.md`](dati/SCHEMA.md).
+I dati delle piante sono archiviati nella tabella `piante` di **Supabase** (15 record).È possibile aggiungere o modificare le schede direttamente dalla dashboard di Supabase, senza intervenire sul codice del sito. La struttura completa della tabella e lo schema dei dati sono documentati in [`dati/SCHEMA.md`](dati/schema.md).
 
 ## API esterna
 
