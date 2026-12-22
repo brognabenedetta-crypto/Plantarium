@@ -8,10 +8,11 @@
     --olive: #8E9A2E;
     --blush-soft: #FFEEEE;
     --cream: #F5F7CF;
+    --paper: #F4F2EC;
     --berry: #B42F4E;
     --pink: #FEB3BD;
     --text-muted: #6C7440;
-    --border-soft: rgba(142, 154, 46, 0.22);
+    --line-subtle: rgba(142, 154, 46, 0.28);
     --font-serif: "Playfair Display", Georgia, serif;
     --font-sans: "Inter", Arial, sans-serif;
 }
@@ -44,8 +45,9 @@ body {
 .site-name {
     color: var(--olive);
     font-family: var(--font-serif);
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 400;
+    font-style: italic;
     letter-spacing: 0.02em;
     text-decoration: none;
 }
@@ -60,9 +62,9 @@ nav {
 nav a {
     color: var(--olive);
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
     transition: color 180ms ease;
@@ -86,23 +88,25 @@ nav a:focus-visible,
 }
 
 /* =========================================================
-   HERO / INTRO (Home)
+   HERO / INTRO (Home — stile pagina sinistra dell'enciclopedia)
    ========================================================= */
 .intro {
     display: grid;
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
     gap: 64px;
     width: min(1160px, 90%);
     margin: 56px auto 72px;
+    padding: 40px 44px;
+    background-color: var(--paper);
 }
 
 .intro-image {
     width: 100%;
-    max-width: 520px;
+    max-width: 480px;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: var(--blush-soft);
+    background: transparent;
 }
 
 .intro-image img {
@@ -120,65 +124,61 @@ nav a:focus-visible,
 }
 
 .intro-text h1 {
-    margin: 0 0 24px;
+    margin: 0 0 20px;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
     font-weight: 400;
     line-height: 1.08;
-    letter-spacing: -0.01em;
-}
-
-.intro-text h2 {
-    font-family: var(--font-sans);
-    font-weight: 700;
 }
 
 .intro-text p {
-    max-width: 44ch;
-    margin: 0 0 16px;
+    max-width: 42ch;
+    margin: 0 0 14px;
     color: var(--olive);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     line-height: 1.85;
 }
 
 /* =========================================================
-   SEZIONE SWIPER (Banda #FFEEEE senza linee divisorie)
+   SEZIONE SWIPER (Tavola botanica larga da bordo a bordo)
    ========================================================= */
 .home-gbif {
     width: 100%;
     margin: 0;
-    padding: 84px max(5%, calc((100% - 1160px) / 2)) 92px;
+    padding: 40px max(5%, calc((100% - 1160px) / 2)) 88px;
     background-color: var(--cream);
 }
 
 .home-gbif-header {
     max-width: 1160px;
-    margin: 0 auto 44px;
+    margin: 0 auto 36px;
     text-align: left;
 }
 
 .home-gbif-header .eyebrow {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     color: var(--olive);
-    font-size: 0.68rem;
+    font-size: 0.64rem;
+    font-style: italic;
     letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
 .home-gbif-header h2 {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: clamp(1.9rem, 3.8vw, 2.6rem);
     font-weight: 400;
     line-height: 1.15;
 }
 
 .home-gbif-header p:last-child {
     margin: 0;
+    max-width: 60ch;
     color: var(--olive);
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     line-height: 1.75;
 }
 
@@ -199,11 +199,12 @@ nav a:focus-visible,
     height: auto;
 }
 
+/* Card tavola naturalistica: fondo carta, bordino #FEB3BD */
 .swiper-plant-card {
     display: grid;
     grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
     min-height: 410px;
-    background: var(--cream);
+    background: var(--paper);
     border: 1px solid var(--pink);
     color: var(--olive);
     user-select: none;
@@ -215,22 +216,22 @@ nav a:focus-visible,
     height: 100%;
     max-height: 440px;
     object-fit: cover;
-    background: var(--blush-soft);
+    background: var(--paper);
 }
 
 .swiper-card-body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px 44px;
+    padding: 40px 48px;
 }
 
 .swiper-category {
     display: inline-block;
     margin-bottom: 10px;
-    color: var(--berry);
-    font-size: 0.65rem;
-    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.62rem;
+    font-style: italic;
     text-transform: uppercase;
     letter-spacing: 0.14em;
 }
@@ -239,39 +240,41 @@ nav a:focus-visible,
     margin: 0;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: 1.9rem;
+    font-size: 1.85rem;
     font-weight: 400;
 }
 
 .swiper-card-body .scientific-name {
     margin: 4px 0 18px;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-style: italic;
 }
 
 .swiper-description {
     margin: 0 0 22px;
     color: var(--olive);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     line-height: 1.75;
 }
 
+/* Riquadro "dettagli da osservare" in stile tavola scientifica */
 .swiper-gbif-data {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 8px 18px;
     margin: 0;
-    padding-top: 16px;
-    font-size: 0.78rem;
+    padding: 16px 18px;
+    border: 1px solid var(--line-subtle);
+    background: transparent;
+    font-size: 0.76rem;
 }
 
 .swiper-gbif-data dt {
     color: var(--berry);
-    font-weight: 400;
-    letter-spacing: 0.04em;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    font-size: 0.68rem;
 }
 
 .swiper-gbif-data dd {
@@ -289,25 +292,23 @@ nav a:focus-visible,
 
 .swiper-outer .swiper-button-next,
 .swiper-outer .swiper-button-prev {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--border-soft);
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--pink);
     border-radius: 50%;
-    background-color: var(--cream);
+    background-color: var(--paper);
     color: var(--berry);
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    transition: background-color 180ms ease;
 }
 
 .swiper-outer .swiper-button-next:hover,
 .swiper-outer .swiper-button-prev:hover {
     background-color: var(--pink);
-    border-color: var(--pink);
-    color: var(--berry);
 }
 
 .swiper-outer .swiper-button-next::after,
 .swiper-outer .swiper-button-prev::after {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 400;
 }
 
@@ -325,19 +326,18 @@ nav a:focus-visible,
     opacity: 1;
 }
 
-/* Invito ad esplorare l'archivio (senza linea superiore) */
+/* Invito testuale all'archivio */
 .archive-cta {
     max-width: 1160px;
-    margin: 24px auto 0;
-    padding: 20px 0 0;
-    background: transparent;
+    margin: 22px auto 0;
+    padding: 16px 0 0;
     text-align: center;
 }
 
 .archive-cta p {
     margin: 0;
     color: var(--olive);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.6;
 }
 
@@ -347,44 +347,30 @@ nav a:focus-visible,
     border: 0;
     background: transparent;
     color: var(--berry);
-    font-size: inherit;
     font-weight: 700;
-    letter-spacing: normal;
-    text-transform: none;
     text-decoration: underline;
     text-underline-offset: 4px;
-    transition: opacity 180ms ease;
-}
-
-.archive-cta-link:hover {
-    background: transparent;
-    color: var(--berry);
-    opacity: 0.75;
-}
-
-.archive-cta-link:focus-visible {
-    outline: 1px solid var(--berry);
-    outline-offset: 3px;
 }
 
 /* =========================================================
-   PLANT ARCHIVE (Griglia erbario pulita senza linee)
+   PLANT ARCHIVE (Griglia di tavole da erbario)
    ========================================================= */
 .archive-page {
     width: min(1160px, 90%);
     margin: 0 auto;
-    padding: 72px 0 96px;
+    padding: 64px 0 96px;
 }
 
 .archive-heading {
     margin-bottom: 42px;
-    text-align: center;
+    text-align: left;
 }
 
 .archive-heading .eyebrow {
-    margin: 0 0 10px;
-    color: var(--olive);
-    font-size: 0.68rem;
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.64rem;
+    font-style: italic;
     letter-spacing: 0.16em;
     text-transform: uppercase;
 }
@@ -393,16 +379,15 @@ nav a:focus-visible,
     margin: 0;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
     font-weight: 400;
-    letter-spacing: -0.01em;
 }
 
 .archive-heading > p:last-child {
-    margin: 14px auto 0;
-    max-width: 52ch;
+    margin: 12px 0 0;
+    max-width: 54ch;
     color: var(--olive);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.75;
 }
 
@@ -418,7 +403,8 @@ nav a:focus-visible,
 .archive-controls label {
     grid-row: 1;
     color: var(--berry);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
+    font-style: italic;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
@@ -433,7 +419,7 @@ nav a:focus-visible,
     color: var(--berry);
     background: var(--pink);
     font: inherit;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
 }
 
 .archive-controls input::placeholder {
@@ -459,32 +445,34 @@ nav a:focus-visible,
 #archive-status {
     margin: 0 0 24px;
     color: var(--text-muted);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    font-size: 0.68rem;
+    font-style: italic;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    text-align: center;
+    text-align: left;
 }
 
 .plant-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 36px 26px;
+    gap: 32px 24px;
 }
 
 .plant-card {
     position: relative;
     min-width: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
+    padding: 14px 14px 18px;
+    border: 1px solid transparent;
+    background: var(--paper);
     color: var(--olive);
-    text-align: center;
+    text-align: left;
     cursor: pointer;
-    transition: transform 220ms ease;
+    transition: transform 200ms ease, border-color 200ms ease;
 }
 
 .plant-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
+    border-color: var(--line-subtle);
 }
 
 .plant-card-details {
@@ -495,7 +483,7 @@ nav a:focus-visible,
     background: transparent;
     color: inherit;
     font: inherit;
-    text-align: center;
+    text-align: left;
     cursor: pointer;
 }
 
@@ -510,82 +498,75 @@ nav a:focus-visible,
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    background: var(--blush-soft);
+    background: var(--paper);
 }
 
 .plant-card .common-name {
     display: block;
-    margin-top: 14px;
+    margin-top: 12px;
     color: var(--berry);
     font-family: var(--font-serif);
     font-size: 1.05rem;
     font-weight: 400;
-    letter-spacing: 0.01em;
 }
 
 .plant-card .scientific-name {
     display: block;
     min-height: 2.2em;
-    margin-top: 4px;
+    margin-top: 2px;
     color: var(--text-muted);
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-style: italic;
     line-height: 1.45;
 }
 
 .plant-card .card-category {
     display: block;
-    margin-top: 6px;
+    margin-top: 8px;
     color: var(--olive);
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
 }
 
 .favorite-button {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 20px;
+    right: 20px;
     z-index: 1;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border: 0;
     border-radius: 50%;
-    background: rgba(255, 238, 238, 0.92);
+    background: rgba(244, 242, 236, 0.92);
     color: var(--berry);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     line-height: 1;
     cursor: pointer;
-    transition: background-color 160ms ease, color 160ms ease;
+    transition: background-color 160ms ease;
 }
 
 .favorite-button:hover {
     background: var(--pink);
 }
 
-.empty-message {
-    padding: 25px 0;
-    text-align: center;
-    font-size: 0.85rem;
-}
-
 /* =========================================================
-   SCHEDA DETTAGLI DELLA PIANTA (DIALOG)
+   SCHEDA DETTAGLI DELLA PIANTA (DIALOG — doppia pagina enciclopedia)
    ========================================================= */
 .plant-dialog {
     position: relative;
-    width: min(860px, calc(100% - 32px));
+    width: min(880px, calc(100% - 32px));
     max-width: none;
     max-height: min(88vh, 760px);
     padding: 0;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    border: 0;
+    border: 1px solid var(--pink);
     border-radius: 0;
-    background: var(--cream);
+    background: var(--paper);
     color: var(--olive);
-    box-shadow: 0 24px 70px rgba(180, 47, 78, 0.16);
+    box-shadow: 0 24px 70px rgba(31, 34, 28, 0.18);
 }
 
 .plant-dialog::backdrop {
@@ -600,16 +581,16 @@ nav a:focus-visible,
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     margin: 0;
     padding: 0;
-    border: 0;
+    border: 1px solid var(--line-subtle);
     border-radius: 50%;
-    background: var(--blush-soft);
+    background: var(--paper);
     color: var(--berry);
     font-family: var(--font-sans);
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 300;
     line-height: 1;
     cursor: pointer;
@@ -619,16 +600,10 @@ nav a:focus-visible,
     background: var(--pink);
 }
 
-.dialog-close:focus-visible {
-    outline: 1px solid var(--berry);
-    outline-offset: 2px;
-}
-
 .dialog-plant {
     display: grid;
     grid-template-columns: minmax(260px, 0.92fr) minmax(0, 1.08fr);
     gap: 0;
-    padding: 0;
 }
 
 .dialog-plant > img {
@@ -638,43 +613,45 @@ nav a:focus-visible,
     min-height: 480px;
     max-height: 700px;
     object-fit: cover;
-    background: var(--blush-soft);
+    background: var(--paper);
 }
 
 .dialog-plant > div {
-    padding: 48px 42px 42px;
+    padding: 48px 44px 42px;
 }
 
 .dialog-plant h2 {
     margin: 0 0 6px;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4.5vw, 2.7rem);
+    font-size: clamp(1.9rem, 4.2vw, 2.5rem);
     font-weight: 400;
     line-height: 1.1;
 }
 
 .dialog-plant .scientific-name {
-    margin: 0 0 28px;
-    color: var(--olive);
-    font-size: 0.82rem;
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
     font-style: italic;
 }
 
 .dialog-plant dl {
     display: grid;
     grid-template-columns: minmax(95px, 0.75fr) minmax(0, 1.25fr);
-    gap: 10px 16px;
+    gap: 8px 16px;
     margin: 0;
-    font-size: 0.78rem;
+    padding: 16px 18px;
+    border: 1px solid var(--line-subtle);
+    font-size: 0.76rem;
     line-height: 1.55;
 }
 
 .dialog-plant dt {
     margin: 0;
     color: var(--berry);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
@@ -684,38 +661,37 @@ nav a:focus-visible,
 }
 
 .dialog-plant > div > p:not(.scientific-name):not(.plant-source) {
-    margin: 24px 0 0;
-    padding-top: 12px;
+    margin: 22px 0 0;
     color: var(--olive);
     font-size: 0.84rem;
     line-height: 1.8;
 }
 
 .dialog-plant .plant-source {
-    margin: 20px 0 0;
+    margin: 18px 0 0;
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .gbif-info {
-    margin-top: 24px;
-    padding-top: 12px;
+    margin-top: 22px;
 }
 
 .gbif-info h3 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--berry);
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 400;
+    font-style: italic;
 }
 
 .gbif-info p,
 .gbif-info dl,
 .gbif-info a {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     line-height: 1.6;
 }
 
@@ -732,8 +708,8 @@ footer {
     color: var(--berry);
     background-color: var(--pink);
     text-align: center;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
@@ -753,26 +729,14 @@ footer .footer-credits a {
     text-underline-offset: 3px;
 }
 
-footer .footer-credits a:hover {
-    opacity: 0.75;
-}
-
-footer .footer-credits a:focus-visible {
-    outline: 1px solid var(--berry);
-    outline-offset: 3px;
-}
-
 /* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1000px) and (min-width: 651px) {
     .intro {
         grid-template-columns: 1fr 1fr;
-        gap: 36px;
-    }
-
-    .intro-image {
-        max-width: 100%;
+        gap: 32px;
+        padding: 28px;
     }
 }
 
@@ -791,27 +755,20 @@ footer .footer-credits a:focus-visible {
 
     .intro {
         grid-template-columns: 1fr;
-        gap: 28px;
-        margin: 32px auto 48px;
+        gap: 24px;
+        margin: 28px auto 40px;
+        padding: 22px;
     }
 
     .intro-image {
         max-width: 100%;
         aspect-ratio: 4 / 4;
     }
-
-    .intro-text {
-        padding: 0;
-    }
 }
 
 @media (max-width: 680px) {
     .home-gbif {
-        padding: 56px 5% 64px;
-    }
-
-    .swiper-outer {
-        padding: 0 0 44px;
+        padding: 28px 5% 60px;
     }
 
     .swiper-plant-card {
@@ -840,7 +797,7 @@ footer .footer-credits a:focus-visible {
 @media (max-width: 600px) {
     .plant-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 16px;
+        gap: 20px 14px;
     }
 
     .archive-controls {
@@ -856,11 +813,6 @@ footer .footer-credits a:focus-visible {
 
     .archive-controls label {
         grid-row: auto;
-    }
-
-    .plant-dialog {
-        width: calc(100% - 24px);
-        max-height: 90vh;
     }
 
     .dialog-plant {
@@ -886,8 +838,7 @@ footer .footer-credits a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     .plant-card,
-    .dialog-close,
-    .archive-cta-link {
+    .dialog-close {
         transition: none;
     }
 

@@ -62,3 +62,13 @@ Compilato il readme con il brief e motivate le scelte fatte.
 17/12/2026
 Cambiato leggernete lo stile del sito
 Aggiunto delle foto personalizzate nello swiper nella home
+
+22/12/2026
+Abbiamo trasformato plant-care.html in un layout orizzontale “a doppia pagina” ispirato alla tavola naturalistica: solo l’immagine della pianta a sinistra e tutti i testi, i pannelli e i comandi raccolti nella colonna di destra (div.care-card-body), con adattamento automatico a una colonna su mobile.
+Nella colonna di destra abbiamo inserito il titolo, il nome scientifico, la categoria e due riquadri affiancati (.care-specs-wrap): uno con i dati base letti da localStorage (Difficoltà, Luce, Acqua, Umidità) e uno con i consigli pratici specifici (Rinvaso, Potatura, Concime).
+Abbiamo compilato PLANT_CARE_GUIDES direttamente in plant-care.html per tutte le 15 piante presenti nel tuo piante.csv, senza dover modificare la tabella su Supabase.
+Abbiamo aggiunto il pulsante “Segna come annaffiata oggi” (con salvataggio della data dell’ultima annaffiatura), il campo “Note personali” con salvataggio automatico in localStorage e il pulsante “Rimuovi dai preferiti”.
+Abbiamo inserito i filtri rapidi per difficoltà in alto (Tutte, Facile, Media, Difficile), generati dinamicamente in base alle piante salvate.
+Abbiamo integrato un calendario mensile delle annaffiature con navigazione tra i mesi (‹ / ›): i giorni registrati si evidenziano in #FEB3BD con bordo #B42F4E e, cliccandoci sopra, mostrano l’elenco delle piante annaffiate in quella data.
+In fondo alla pagina è presente una guida generale in 3 colonne (Rinvaso, Pulizia e potatura, Concime) per mantenere contenuti utili anche quando non ci sono preferiti.
+Il file plant-care.html mantiene ancora il proprio blocco <style> interno perché le classi .care-* e del calendario non sono presenti in style.css; se si volesse un unico foglio di stile, andranno spostate lì prima di rimuovere <style> dall’HTML.
