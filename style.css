@@ -384,6 +384,17 @@ nav a:focus-visible,
     text-align: left;
 }
 
+.archive-intro a {
+    color: var(--forest);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.archive-intro a:hover {
+    color: var(--sage);
+}
+
 .archive-heading .eyebrow {
     margin: 0 0 8px;
     color: var(--sage);
