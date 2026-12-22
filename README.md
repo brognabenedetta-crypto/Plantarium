@@ -37,7 +37,7 @@ perché rappresenta lo standard internazionale per i dati sulla biodiversità, �
 
 ### Dati botanici
 
-I dati botanici inseriti nelle schede sono stati consultati su [Plants of the World Online (POWO)](https://powo.science.kew.org/), risorsa dei Royal Botanic Gardens, Kew, e riportati nella tabella `piante` di Supabase. Ogni scheda include il link alla relativa pagina POWO.
+I dati botanici inseriti nelle schede sono stati consultati su [Plants of the World Online (POWO)] (https://powo.science.kew.org/) e su NC STATE (https://www.ces.ncsu.edu/), e riportati nella tabella `piante` di Supabase. Ogni scheda include il link alla relativa pagina POWO.
 
 Citazione generale: POWO (2026). “Plants of the World Online. Facilitated by the Royal Botanic Gardens, Kew.”.  
 [Indicazioni ufficiali per citare POWO](https://powo.science.kew.org/cite-us).

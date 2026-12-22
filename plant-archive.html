@@ -5,12 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plant archive | Plantarium</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="plant-archive.js" defer></script>
@@ -55,23 +53,21 @@
         </section>
 
         <p id="archive-status" role="status" aria-live="polite">
-    Caricamento piante…
+            Caricamento piante…
         </p>
         <section id="plant-grid" class="plant-grid" aria-label="Schede botaniche"></section>
-
     </main>
 
     <dialog id="plant-dialog" class="plant-dialog" aria-labelledby="dialog-title">
-    <button id="dialog-close" class="dialog-close" type="button" aria-label="Chiudi scheda">
-    <span aria-hidden="true">&times;</span>
-</button>
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="Chiudi scheda">
+            <span aria-hidden="true">&times;</span>
+        </button>
 
-    <div id="dialog-content"></div>
+        <div id="dialog-content"></div>
     </dialog>
 
-
-   <footer>
-        <p>Plantarium - 2026</p>
+    <footer>
+        <p>Plantarium - Ipermedia e sviluppo web</p>
         <p class="footer-credits">
             Le immagini delle piante sono acquisite tramite screenshot dal sito
             <a href="https://plnts.com/it" target="_blank" rel="noopener noreferrer">PLNTS.com</a>

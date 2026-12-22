@@ -12,19 +12,19 @@ Ogni riga della tabella `piante` descrive una pianta.
 
 | Campo | Tipo | Esempio | Descrizione |
 |---|---|---|---|
-| `id` | [tipo effettivo] | [esempio reale] | Identificativo della pianta. |
-| `nome_comune` | testo | Monstera | Nome mostrato nell’archivio. |
-| `nome_scientifico` | testo | Monstera deliciosa | Nome scientifico, usato anche per la richiesta a GBIF. |
-| `famiglia` | testo | Araceae | Famiglia botanica. |
-| `origine` | testo | [esempio reale] | Origine indicata per la pianta. |
-| `categoria` | testo | Pianta da interno | Categoria usata per filtrare. |
-| `descrizione` | testo | [esempio reale] | Descrizione mostrata nella scheda. |
-| `difficolta` | testo | Media | Difficoltà di coltivazione. |
-| `luce` | testo | [esempio reale] | Indicazioni sulla luce. |
-| `acqua` | testo | [esempio reale] | Indicazioni sull’acqua. |
-| `umidita` | testo | [esempio reale] | Indicazioni sull’umidità. |
-| `immagine_url` | testo/URL | [esempio reale] | Percorso o URL dell’immagine. |
-| `fonte_dati` | testo | [fonte reale] | Provenienza delle informazioni della riga. |
+| `id` | `int8` | `1` | Identificativo univoco della pianta. |
+| `nome_comune` | `text` | Monstera | Nome mostrato nell’archivio. |
+| `nome_scientifico` | `text` | Monstera deliciosa | Nome scientifico, usato anche per la richiesta a GBIF. |
+| `famiglia` | `text` | Araceae | Famiglia botanica. |
+| `origine` | `text` | Messico e Guatemala | Origine indicata per la pianta. |
+| `categoria` | `text` | Pianta da interno | Categoria usata per filtrare. |
+| `descrizione` | `text` | Pianta tropicale rampicante, apprezzata... | Descrizione mostrata nella scheda. |
+| `difficolta` | `text` | Media | Difficoltà di coltivazione. |
+| `luce` | `text` | Diretta | Indicazioni sulla luce. |
+| `acqua` | `text` | Moderata | Indicazioni sull’acqua. |
+| `umidita` | `text` | Alta | Indicazioni sull’umidità. |
+| `immagine_url` | `text` | `assets/Monstera.png` | Percorso o URL dell’immagine. |
+| `fonte_dati` | `text` | `POWO — https://powo.science.kew.org/...` | Provenienza delle informazioni della riga. |
 
 ## Chiavi e relazioni
 
@@ -33,7 +33,7 @@ Ogni riga della tabella `piante` descrive una pianta.
 
 ## Quantità e aggiornamento
 
-La tabella contiene attualmente [numero reale] record.
+La tabella contiene attualmente 15 record.
 Il proprietario del progetto aggiunge o modifica i record dalla dashboard Supabase.
 
 ## Che cosa mostra la pagina
@@ -47,7 +47,7 @@ Il nome scientifico può essere usato per richiedere informazioni aggiuntive a G
 
 erDiagram
     PIANTA {
-        [tipo] id PK
+        int8 id PK
         string nome_comune
         string nome_scientifico
         string famiglia
